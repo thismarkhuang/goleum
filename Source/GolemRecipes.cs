@@ -5,77 +5,64 @@ using Verse;
 
 namespace Goleum;
 
-internal static class WorkingGolem
+public abstract class CreateGolem : RecipeWorker
 {
-    internal static readonly ThingDef Race = DefDatabase<ThingDef>.GetNamed("Goleum_Working");
-    internal static readonly PawnKindDef Kind = DefDatabase<PawnKindDef>.GetNamed("Goleum_WorkingKind");
-    internal static readonly HediffDef InertMind = DefDatabase<HediffDef>.GetNamed("Goleum_InertMind");
-    internal static readonly BackstoryDef Shaped = DefDatabase<BackstoryDef>.GetNamed("Goleum_Shaped");
-    internal static readonly BackstoryDef Awakened = DefDatabase<BackstoryDef>.GetNamed("Goleum_Awakened");
+    protected abstract string KindName { get; }
 
-    internal static bool IsWorkingGolem(Pawn pawn) => pawn.def == Race;
-
-    internal static void Awaken(Pawn pawn)
-    {
-        pawn.story.Childhood = Shaped;
-        pawn.story.Adulthood = Awakened;
-        foreach (var trait in pawn.story.traits.allTraits.ToList())
-            pawn.story.traits.RemoveTrait(trait, true);
-
-        if (pawn.health.hediffSet.GetFirstHediffOfDef(InertMind) == null)
-            pawn.health.AddHediff(InertMind);
-        pawn.needs.AddOrRemoveNeedsAsAppropriate();
-
-        foreach (var skill in DefDatabase<SkillDef>.AllDefsListForReading)
-            pawn.skills.GetSkill(skill).Level = skill.defName is "Shooting" or "Melee" ? 5 : 10;
-
-        pawn.workSettings.EnableAndInitializeIfNotAlreadyInitialized();
-        pawn.workSettings.SetPriority(WorkTypeDefOf.Crafting, 3);
-    }
-
-    internal static void Restore(Pawn pawn)
-    {
-        if (pawn.health.hediffSet.GetFirstHediffOfDef(InertMind) == null)
-            pawn.health.AddHediff(InertMind);
-        pawn.needs.AddOrRemoveNeedsAsAppropriate();
-    }
-}
-
-public sealed class CreateWorkingGolem : RecipeWorker
-{
     public override void Notify_IterationCompleted(Pawn billDoer, List<Thing> ingredients)
     {
-        var pawn = PawnGenerator.GeneratePawn(WorkingGolem.Kind, Faction.OfPlayer);
-        WorkingGolem.Awaken(pawn);
+        var kind = DefDatabase<PawnKindDef>.GetNamed(KindName);
+        var pawn = PawnGenerator.GeneratePawn(kind, Faction.OfPlayer);
+        if (pawn is GolemPawn golem) golem.ConfigureIfNeeded();
         if (!CellFinder.TryFindRandomSpawnCellForPawnNear(billDoer.Position, billDoer.Map, out var cell, 2))
             cell = billDoer.Position;
         GenSpawn.Spawn(pawn, cell, billDoer.Map);
     }
 }
 
-public sealed class WorkingCorpseFilter : SpecialThingFilterWorker
+public sealed class CreateWorkingGolem : CreateGolem
 {
-    public override bool CanEverMatch(ThingDef def) => def.IsCorpse;
-
-    public override bool Matches(Thing thing) => thing is Corpse corpse
-        && WorkingGolem.IsWorkingGolem(corpse.InnerPawn)
-        && corpse.InnerPawn.Dead;
+    protected override string KindName => "Goleum_WorkingKind";
 }
 
-public sealed class ReviveWorkingGolem : RecipeWorker
+public sealed class CreateSoldierGolem : CreateGolem
 {
+    protected override string KindName => "Goleum_SoldierKind";
+}
+
+public abstract class GolemCorpseFilter : SpecialThingFilterWorker
+{
+    protected abstract string RaceName { get; }
+    public override bool CanEverMatch(ThingDef def) => def.IsCorpse;
+    public override bool Matches(Thing thing) => thing is Corpse corpse
+        && corpse.InnerPawn.def.defName == RaceName && corpse.InnerPawn.Dead;
+}
+
+public sealed class WorkingCorpseFilter : GolemCorpseFilter
+{
+    protected override string RaceName => "Goleum_Working";
+}
+
+public sealed class SoldierCorpseFilter : GolemCorpseFilter
+{
+    protected override string RaceName => "Goleum_Soldier";
+}
+
+public abstract class ReviveGolem : RecipeWorker
+{
+    protected abstract string RaceName { get; }
+
     public override void ConsumeIngredient(Thing ingredient, RecipeDef recipe, Map map)
     {
-        if (ingredient is not Corpse)
-            base.ConsumeIngredient(ingredient, recipe, map);
+        if (ingredient is not Corpse) base.ConsumeIngredient(ingredient, recipe, map);
     }
 
     public override void Notify_IterationCompleted(Pawn billDoer, List<Thing> ingredients)
     {
-        var corpse = ingredients.OfType<Corpse>().FirstOrDefault(c => WorkingGolem.IsWorkingGolem(c.InnerPawn));
+        var corpse = ingredients.OfType<Corpse>().FirstOrDefault(c => c.InnerPawn.def.defName == RaceName);
         if (corpse == null)
         {
-            Log.Error("Goleum revival bill completed without a working golem body.");
+            Log.Error($"Goleum revival bill completed without a {RaceName} body.");
             return;
         }
 
@@ -83,11 +70,25 @@ public sealed class ReviveWorkingGolem : RecipeWorker
         var options = new ResurrectionParams { restoreMissingParts = false, gettingScarsChance = 0f };
         if (!ResurrectionUtility.TryResurrect(pawn, options))
         {
-            Log.Warning("Goleum could not revive the selected working golem.");
+            Log.Warning($"Goleum could not revive the selected {RaceName}.");
             return;
         }
 
         pawn.SetFaction(Faction.OfPlayer);
-        WorkingGolem.Restore(pawn);
+        if (pawn is GolemPawn golem)
+        {
+            golem.ConfigureIfNeeded();
+            golem.RestoreMind();
+        }
     }
+}
+
+public sealed class ReviveWorkingGolem : ReviveGolem
+{
+    protected override string RaceName => "Goleum_Working";
+}
+
+public sealed class ReviveSoldierGolem : ReviveGolem
+{
+    protected override string RaceName => "Goleum_Soldier";
 }

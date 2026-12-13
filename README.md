@@ -7,9 +7,13 @@ An original RimWorld 1.7 gameplay prototype. It requires only Core; no DLC or ot
 - Golem Altar: Production building unlocked by Smithing, using a vanilla art-bench visual as a stand-in.
 - Shape Working golem: altar bill, 250 Wood, 6,000 work. A colonist or Working golem can do the bill.
 - Revive Working golem: altar bill, an existing Working golem body, 125 Wood, 4,500 work. The original pawn returns, with missing parts left missing.
-- Working golem: humanlike pawn, normal 4.6 movement speed, 10 in work skills, 5 in Shooting and Melee. The permanent inert-mind condition removes mood and survival needs and blocks ordinary mental breaks.
+- Shape Soldier golem: altar bill unlocked by Machining, 250 Steel, 6,000 work.
+- Revive Soldier golem: altar bill unlocked by Machining, an existing Soldier body, 125 Steel, 4,500 work.
+- Working golem: normal 4.6 movement speed, 10 in work skills, 5 in Shooting and Melee. It can work at the altar.
+- Soldier golem: normal 4.6 movement speed, Shooting 15, Melee 10, all work priorities disabled.
+- Both classes receive class names, no traits, an inert-mind condition that removes mood and survival needs and blocks ordinary mental breaks, and distinct Core game placeholder visuals when spawned. The placeholders use vanilla mechanoid silhouettes; no texture assets are bundled.
 
-This is a code prototype. RimWorld 1.7.5037 loaded Core + Goleum into a fresh `-quicktest` colony from a temporary save profile without Goleum XML or assembly errors. Altar placement, bill completion, creation, revival, and save persistence have not yet been verified. The test log did include an unrelated missing Steam Workshop item error. The pawn still uses vanilla humanlike visuals and some humanlike presentation; original art and final balance are later work. Soldier and Close Combat classes, hospital repair, and any special built-in weapons are not implemented yet.
+This is a code prototype. The earlier build loaded Core + Goleum into a fresh `-quicktest` colony. The current two-class build compiles and its XML parses, but it has not yet been verified in-game. Creation, revival, and save persistence also remain unverified. The class setup now runs on spawn as well as from altar bills, so debug spawning should also apply it. Existing pawns spawned by the earlier build may retain their old human presentation; make a new golem for this check. Original art and final balance are later work. Close Combat, hospital repair, special built-in weapons, and a full guard against every possible externally triggered mental state are not implemented yet.
 
 ## Build
 

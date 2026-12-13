@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="Human">
+    <defName>Goleum_Soldier</defName>
+    <thingClass>Goleum.GolemPawn</thingClass>
+    <label>soldier golem</label>
+    <description>A steel golem shaped for ranged combat. It does not work or need food, rest, or recreation.</description>
+    <statBases>
+      <MarketValue>750</MarketValue>
+      <MoveSpeed>4.6</MoveSpeed>
+      <Flammability>0.2</Flammability>
+      <MeatAmount>0</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+    </statBases>
+    <race>
+      <needsRest>false</needsRest>
+      <foodType>None</foodType>
+      <hasGenders>false</hasGenders>
+      <nameCategory>NoName</nameCategory>
+      <renderTree>Misc</renderTree>
+      <lifeStageAges Inherit="False">
+        <li><def>HumanlikeAdult</def><minAge>0</minAge></li>
+      </lifeStageAges>
+      <hediffGiverSets Inherit="False" />
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="BasePlayerPawnKind">
+    <defName>Goleum_SoldierKind</defName>
+    <label>soldier golem</label>
+    <race>Goleum_Soldier</race>
+    <defaultFactionDef>PlayerColony</defaultFactionDef>
+    <apparelMoney>0~0</apparelMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <initialResistanceRange>0~0</initialResistanceRange>
+    <minGenerationAge>18</minGenerationAge>
+    <maxGenerationAge>25</maxGenerationAge>
+    <lifeStages Inherit="False">
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/Lancer</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.5</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+</Defs>

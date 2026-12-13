@@ -60,4 +60,66 @@
       </specialFiltersToAllow>
     </defaultIngredientFilter>
   </RecipeDef>
+  <RecipeDef>
+    <defName>Goleum_CreateSoldier</defName>
+    <label>shape soldier golem</label>
+    <description>Shape a soldier golem from 250 steel.</description>
+    <jobString>Shaping a soldier golem.</jobString>
+    <workerClass>Goleum.CreateSoldierGolem</workerClass>
+    <researchPrerequisite>Machining</researchPrerequisite>
+    <workAmount>6000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <workSkillLearnFactor>0</workSkillLearnFactor>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>250</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Steel</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Goleum_ReviveSoldier</defName>
+    <label>revive soldier golem</label>
+    <description>Revive a recoverable soldier golem body using 125 steel.</description>
+    <jobString>Reviving a soldier golem.</jobString>
+    <workerClass>Goleum.ReviveSoldierGolem</workerClass>
+    <researchPrerequisite>Machining</researchPrerequisite>
+    <workAmount>4500</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <workSkillLearnFactor>0</workSkillLearnFactor>
+    <autoStripCorpses>false</autoStripCorpses>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>125</count>
+      </li>
+      <li>
+        <filter>
+          <categories><li>CorpsesHumanlike</li></categories>
+          <specialFiltersToAllow><li>Goleum_SoldierCorpse</li></specialFiltersToAllow>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li></thingDefs>
+      <categories><li>CorpsesHumanlike</li></categories>
+      <specialFiltersToAllow>
+        <li>AllowCorpsesColonist</li>
+        <li>Goleum_SoldierCorpse</li>
+      </specialFiltersToAllow>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs><li>Steel</li></thingDefs>
+      <categories><li>CorpsesHumanlike</li></categories>
+      <specialFiltersToAllow>
+        <li>AllowCorpsesColonist</li>
+        <li>Goleum_SoldierCorpse</li>
+      </specialFiltersToAllow>
+    </defaultIngredientFilter>
+  </RecipeDef>
 </Defs>

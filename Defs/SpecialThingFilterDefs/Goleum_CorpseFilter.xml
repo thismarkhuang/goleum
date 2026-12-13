@@ -9,4 +9,13 @@
     <saveKey>goleumWorkingCorpse</saveKey>
     <workerClass>Goleum.WorkingCorpseFilter</workerClass>
   </SpecialThingFilterDef>
+  <SpecialThingFilterDef>
+    <defName>Goleum_SoldierCorpse</defName>
+    <label>soldier golem bodies</label>
+    <description>Allow recoverable soldier golem bodies.</description>
+    <parentCategory>CorpsesHumanlike</parentCategory>
+    <allowedByDefault>false</allowedByDefault>
+    <saveKey>goleumSoldierCorpse</saveKey>
+    <workerClass>Goleum.SoldierCorpseFilter</workerClass>
+  </SpecialThingFilterDef>
 </Defs>
