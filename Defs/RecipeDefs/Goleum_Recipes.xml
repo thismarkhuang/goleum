@@ -6,6 +6,7 @@
     <description>Shape a working golem from 250 wood.</description>
     <jobString>Shaping a working golem.</jobString>
     <workerClass>Goleum.CreateWorkingGolem</workerClass>
+    <workerCounterClass>Goleum.WorkingGolemCounter</workerCounterClass>
     <researchPrerequisite>Goleum_Golems</researchPrerequisite>
     <workAmount>6000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -68,6 +69,7 @@
     <description>Shape a soldier golem from 250 steel.</description>
     <jobString>Shaping a soldier golem.</jobString>
     <workerClass>Goleum.CreateSoldierGolem</workerClass>
+    <workerCounterClass>Goleum.SoldierGolemCounter</workerCounterClass>
     <researchPrerequisite>Goleum_WarriorGolems</researchPrerequisite>
     <workAmount>6000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>

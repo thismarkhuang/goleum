@@ -15,12 +15,9 @@
     <race>
       <needsRest>false</needsRest>
       <foodType>None</foodType>
-      <hasGenders>false</hasGenders>
-      <nameCategory>NoName</nameCategory>
-      <renderTree>Misc</renderTree>
-      <lifeStageAges Inherit="False">
-        <li><def>HumanlikeAdult</def><minAge>0</minAge></li>
-      </lifeStageAges>
+      <hasGenders>true</hasGenders>
+      <nameCategory>HumanStandard</nameCategory>
+      <renderTree>Goleum_SoldierRender</renderTree>
       <hediffGiverSets Inherit="False" />
     </race>
   </ThingDef>
@@ -36,14 +33,5 @@
     <initialResistanceRange>0~0</initialResistanceRange>
     <minGenerationAge>18</minGenerationAge>
     <maxGenerationAge>25</maxGenerationAge>
-    <lifeStages Inherit="False">
-      <li>
-        <bodyGraphicData>
-          <texPath>Things/Pawn/Mechanoid/Lancer</texPath>
-          <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.5</drawSize>
-        </bodyGraphicData>
-      </li>
-    </lifeStages>
   </PawnKindDef>
 </Defs>

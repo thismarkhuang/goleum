@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnRenderTreeDef>
+    <defName>Goleum_WorkingRender</defName>
+    <root Class="PawnRenderNodeProperties_Parent">
+      <debugLabel>Root</debugLabel>
+      <tagDef>Root</tagDef>
+      <children>
+        <li>
+          <debugLabel>Wooden body</debugLabel>
+          <tagDef>Body</tagDef>
+          <nodeClass>PawnRenderNode</nodeClass>
+          <texPath>Things/Pawn/Mechanoid/Pikeman</texPath>
+          <overrideMeshSize>(1.3,1.3)</overrideMeshSize>
+        </li>
+      </children>
+    </root>
+  </PawnRenderTreeDef>
+
+  <PawnRenderTreeDef>
+    <defName>Goleum_SoldierRender</defName>
+    <root Class="PawnRenderNodeProperties_Parent">
+      <debugLabel>Root</debugLabel>
+      <tagDef>Root</tagDef>
+      <children>
+        <li>
+          <debugLabel>Steel body</debugLabel>
+          <tagDef>Body</tagDef>
+          <nodeClass>PawnRenderNode</nodeClass>
+          <texPath>Things/Pawn/Mechanoid/Lancer</texPath>
+          <overrideMeshSize>(1.5,1.5)</overrideMeshSize>
+        </li>
+      </children>
+    </root>
+  </PawnRenderTreeDef>
+</Defs>

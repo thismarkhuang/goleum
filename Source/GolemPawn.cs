@@ -1,4 +1,5 @@
 using RimWorld;
+using System.Collections.Generic;
 using System.Linq;
 using Verse;
 
@@ -12,6 +13,7 @@ public sealed class GolemPawn : Pawn
     {
         base.SpawnSetup(map, respawningAfterLoad);
         ConfigureIfNeeded();
+        FixLegacyName();
         EnsureArmament();
     }
 
@@ -33,7 +35,7 @@ public sealed class GolemPawn : Pawn
         var soldier = def.defName == "Goleum_Soldier";
         if (def.defName != "Goleum_Working" && !soldier) return;
 
-        Name = new NameSingle($"{(soldier ? "Soldier" : "Worker")} {thingIDNumber}");
+        Name = new NameSingle(NextClassName(soldier ? "Soldier" : "Worker"));
         if (story != null)
         {
             story.Childhood = DefDatabase<BackstoryDef>.GetNamed("Goleum_Shaped");
@@ -80,5 +82,34 @@ public sealed class GolemPawn : Pawn
         var weapon = ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("Goleum_Stonecaster")) as ThingWithComps;
         if (weapon != null)
             equipment.AddEquipment(weapon);
+    }
+
+    private void FixLegacyName()
+    {
+        var role = def.defName == "Goleum_Soldier" ? "Soldier" : "Worker";
+        var oldName = Name?.ToStringShort;
+        if (oldName != null && oldName.StartsWith(role + " ")
+            && int.TryParse(oldName.Substring(role.Length + 1), out var number) && number > 999)
+            Name = new NameSingle(NextClassName(role));
+    }
+
+    private string NextClassName(string role)
+    {
+        var used = new HashSet<int>();
+        if (Map != null)
+        {
+            foreach (var pawn in Map.mapPawns.AllPawnsSpawned)
+            {
+                if (pawn == this || pawn.def != def) continue;
+                var name = pawn.Name?.ToStringShort;
+                if (name != null && name.StartsWith(role + " ")
+                    && int.TryParse(name.Substring(role.Length + 1), out var number))
+                    used.Add(number);
+            }
+        }
+
+        var next = 1;
+        while (used.Contains(next)) next++;
+        return $"{role} {next}";
     }
 }

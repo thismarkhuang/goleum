@@ -13,7 +13,6 @@ public abstract class CreateGolem : RecipeWorker
     {
         var kind = DefDatabase<PawnKindDef>.GetNamed(KindName);
         var pawn = PawnGenerator.GeneratePawn(kind, Faction.OfPlayer);
-        if (pawn is GolemPawn golem) golem.ConfigureIfNeeded();
         if (!CellFinder.TryFindRandomSpawnCellForPawnNear(billDoer.Position, billDoer.Map, out var cell, 2))
             cell = billDoer.Position;
         GenSpawn.Spawn(pawn, cell, billDoer.Map);
@@ -28,6 +27,31 @@ public sealed class CreateWorkingGolem : CreateGolem
 public sealed class CreateSoldierGolem : CreateGolem
 {
     protected override string KindName => "Goleum_SoldierKind";
+}
+
+public abstract class GolemCounter : RecipeWorkerCounter
+{
+    protected abstract string RaceName { get; }
+
+    public override bool CanCountProducts(Bill_Production bill) => true;
+
+    public override int CountProducts(Bill_Production bill)
+    {
+        var pawns = bill.Map?.mapPawns?.AllPawnsSpawned;
+        return pawns?.Count(p => p.def.defName == RaceName && p.Faction == Faction.OfPlayer && !p.Dead) ?? 0;
+    }
+
+    public override string ProductsDescription(Bill_Production bill) => "living golems on this map";
+}
+
+public sealed class WorkingGolemCounter : GolemCounter
+{
+    protected override string RaceName => "Goleum_Working";
+}
+
+public sealed class SoldierGolemCounter : GolemCounter
+{
+    protected override string RaceName => "Goleum_Soldier";
 }
 
 public abstract class GolemCorpseFilter : SpecialThingFilterWorker
