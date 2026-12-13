@@ -1,22 +1,20 @@
 # Goleum
 
-An original RimWorld 1.7 mod in early development. It has no DLC or third-party mod requirement.
+An original RimWorld 1.7 gameplay prototype. It requires only Core; no DLC or other mod is required.
 
-## Current milestone
+## Current scope
 
-The **Golem Altar** is defined for the Production build menu after Smithing research. It uses a reference to RimWorld's art-bench graphic as a temporary visual stand-in. The mod currently bundles no art, DLLs, recipes, pawns, or third-party code. The altar has no create or revive action yet.
+- Golem Altar: Production building unlocked by Smithing, using a vanilla art-bench visual as a stand-in.
+- Shape Working golem: altar bill, 250 Wood, 6,000 work. A colonist or Working golem can do the bill.
+- Revive Working golem: altar bill, an existing Working golem body, 125 Wood, 4,500 work. The original pawn returns, with missing parts left missing.
+- Working golem: humanlike pawn, normal 4.6 movement speed, 10 in work skills, 5 in Shooting and Melee. The permanent inert-mind condition removes mood and survival needs and blocks ordinary mental breaks.
 
-The altar's 3 × 1 footprint and 75 Wood + 50 Steel build cost are prototype values. Final dimensions, cost, and original art still need review.
+This is a code prototype. RimWorld 1.7.5037 loaded Core + Goleum into a fresh `-quicktest` colony from a temporary save profile without Goleum XML or assembly errors. Altar placement, bill completion, creation, revival, and save persistence have not yet been verified. The test log did include an unrelated missing Steam Workshop item error. The pawn still uses vanilla humanlike visuals and some humanlike presentation; original art and final balance are later work. Soldier and Close Combat classes, hospital repair, and any special built-in weapons are not implemented yet.
 
-Static checks passed against the installed RimWorld 1.7 Core definitions. The altar has **not** been loaded or placed in-game yet.
+## Build
 
-## Isolated manual check
+Use the .NET 10 SDK and point `RimWorldManagedDir` at the installed game's managed assembly folder (the directory containing `Assembly-CSharp.dll` and `UnityStubs.dll`). Build `Source/Goleum.csproj` in Release mode. The build copies the original `Goleum.dll` into `Assemblies/`. No packages or third-party assemblies are downloaded or bundled.
 
-In a separate RimWorld 1.7 test profile with only Core and Goleum active:
+## Isolated gameplay check
 
-1. Open a fresh test colony. Do not load an existing save.
-2. Research Smithing (or enable it in a disposable development test).
-3. Check Production for **Golem Altar**. Place and build one.
-4. Check the game log for XML or missing-texture errors.
-
-The first gameplay proof after this is a non-animal Working golem using the Altar to create a new golem and revive an existing one. Golems will have no mood or mental states. That behavior is not part of this milestone.
+Use a separate RimWorld 1.7 test profile with only Core and Goleum active, and a fresh disposable colony. Research Smithing, place the Altar, and add the shape bill. Verify a Working golem appears and has the intended skills and needs. Give it Crafting priority, then verify it can complete another shape bill. Kill a Working golem in the test colony, leave its body accessible, add the revive bill, and verify the same pawn returns. Check the game log after each step. Do not use an existing save for these checks.

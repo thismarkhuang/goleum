@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SpecialThingFilterDef>
+    <defName>Goleum_WorkingCorpse</defName>
+    <label>working golem bodies</label>
+    <description>Allow recoverable working golem bodies.</description>
+    <parentCategory>CorpsesHumanlike</parentCategory>
+    <allowedByDefault>false</allowedByDefault>
+    <saveKey>goleumWorkingCorpse</saveKey>
+    <workerClass>Goleum.WorkingCorpseFilter</workerClass>
+  </SpecialThingFilterDef>
+</Defs>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <BackstoryDef>
+    <defName>Goleum_Shaped</defName>
+    <title>shaped at the altar</title>
+    <titleShort>shaped</titleShort>
+    <description>Shaped at a golem altar for colony service.</description>
+    <slot>Childhood</slot>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+  <BackstoryDef>
+    <defName>Goleum_Awakened</defName>
+    <title>awakened golem</title>
+    <titleShort>golem</titleShort>
+    <description>Awakened as a wooden worker, ready to serve the colony.</description>
+    <slot>Adulthood</slot>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+</Defs>

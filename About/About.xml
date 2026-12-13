@@ -3,7 +3,7 @@
   <name>Goleum</name>
   <author>Mark Huang</author>
   <packageId>markhuang.goleum</packageId>
-  <description>A work-in-progress RimWorld mod about craftable golems. This first milestone adds a placeholder Golem Altar to the Production menu; creation and revival recipes are not implemented yet.</description>
+  <description>Shape working golems from wood and revive their recoverable bodies at the Golem Altar. Early gameplay prototype with vanilla placeholder visuals.</description>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>

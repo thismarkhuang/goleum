@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef>
+    <defName>Goleum_CreateWorking</defName>
+    <label>shape working golem</label>
+    <description>Shape a working golem from 250 wood.</description>
+    <jobString>Shaping a working golem.</jobString>
+    <workerClass>Goleum.CreateWorkingGolem</workerClass>
+    <workAmount>6000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <workSkillLearnFactor>0</workSkillLearnFactor>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>WoodLog</li></thingDefs></filter>
+        <count>250</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WoodLog</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>Goleum_ReviveWorking</defName>
+    <label>revive working golem</label>
+    <description>Revive a recoverable working golem body using 125 wood.</description>
+    <jobString>Reviving a working golem.</jobString>
+    <workerClass>Goleum.ReviveWorkingGolem</workerClass>
+    <workAmount>4500</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <workSkillLearnFactor>0</workSkillLearnFactor>
+    <autoStripCorpses>false</autoStripCorpses>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>WoodLog</li></thingDefs></filter>
+        <count>125</count>
+      </li>
+      <li>
+        <filter>
+          <categories><li>CorpsesHumanlike</li></categories>
+          <specialFiltersToAllow><li>Goleum_WorkingCorpse</li></specialFiltersToAllow>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>WoodLog</li></thingDefs>
+      <categories><li>CorpsesHumanlike</li></categories>
+      <specialFiltersToAllow>
+        <li>AllowCorpsesColonist</li>
+        <li>Goleum_WorkingCorpse</li>
+      </specialFiltersToAllow>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs><li>WoodLog</li></thingDefs>
+      <categories><li>CorpsesHumanlike</li></categories>
+      <specialFiltersToAllow>
+        <li>AllowCorpsesColonist</li>
+        <li>Goleum_WorkingCorpse</li>
+      </specialFiltersToAllow>
+    </defaultIngredientFilter>
+  </RecipeDef>
+</Defs>

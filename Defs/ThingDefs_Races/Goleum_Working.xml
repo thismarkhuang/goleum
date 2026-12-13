@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="Human">
+    <defName>Goleum_Working</defName>
+    <label>working golem</label>
+    <description>A wooden golem shaped for colony work. It needs no food, rest, or recreation.</description>
+    <statBases>
+      <MarketValue>450</MarketValue>
+      <MoveSpeed>4.6</MoveSpeed>
+      <Flammability>1.0</Flammability>
+      <MeatAmount>0</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+    </statBases>
+    <race>
+      <needsRest>false</needsRest>
+      <foodType>None</foodType>
+      <hasGenders>false</hasGenders>
+      <hediffGiverSets Inherit="False" />
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="BasePlayerPawnKind">
+    <defName>Goleum_WorkingKind</defName>
+    <label>working golem</label>
+    <race>Goleum_Working</race>
+    <defaultFactionDef>PlayerColony</defaultFactionDef>
+    <apparelMoney>0~0</apparelMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <minGenerationAge>18</minGenerationAge>
+    <maxGenerationAge>18</maxGenerationAge>
+  </PawnKindDef>
+</Defs>

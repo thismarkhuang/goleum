@@ -3,7 +3,7 @@
   <ThingDef ParentName="BenchBase">
     <defName>GoleumAltar</defName>
     <label>golem altar</label>
-    <description>A dedicated place to shape and restore golems. Creation and revival will arrive in a later milestone.</description>
+    <description>A dedicated place to shape and restore golems.</description>
     <thingClass>Building_WorkTable</thingClass>
     <graphicData>
       <!-- A vanilla graphic reference for the prototype. No texture is bundled. -->
@@ -39,6 +39,13 @@
       <workTableRoomRole>Workshop</workTableRoomRole>
       <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
     </building>
+    <recipes>
+      <li>Goleum_CreateWorking</li>
+      <li>Goleum_ReviveWorking</li>
+    </recipes>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
     <placeWorkers>
       <li>PlaceWorker_PreventInteractionSpotOverlap</li>
     </placeWorkers>

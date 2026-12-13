@@ -3,3 +3,4 @@
 *.rws
 obj/
 bin/
+Assemblies/*.pdb
