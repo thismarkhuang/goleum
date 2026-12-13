@@ -6,6 +6,7 @@
     <description>Shape a working golem from 250 wood.</description>
     <jobString>Shaping a working golem.</jobString>
     <workerClass>Goleum.CreateWorkingGolem</workerClass>
+    <researchPrerequisite>Goleum_Golems</researchPrerequisite>
     <workAmount>6000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
@@ -25,6 +26,7 @@
     <description>Revive a recoverable working golem body using 125 wood.</description>
     <jobString>Reviving a working golem.</jobString>
     <workerClass>Goleum.ReviveWorkingGolem</workerClass>
+    <researchPrerequisite>Goleum_Golems</researchPrerequisite>
     <workAmount>4500</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
@@ -66,7 +68,7 @@
     <description>Shape a soldier golem from 250 steel.</description>
     <jobString>Shaping a soldier golem.</jobString>
     <workerClass>Goleum.CreateSoldierGolem</workerClass>
-    <researchPrerequisite>Machining</researchPrerequisite>
+    <researchPrerequisite>Goleum_WarriorGolems</researchPrerequisite>
     <workAmount>6000</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
@@ -86,7 +88,7 @@
     <description>Revive a recoverable soldier golem body using 125 steel.</description>
     <jobString>Reviving a soldier golem.</jobString>
     <workerClass>Goleum.ReviveSoldierGolem</workerClass>
-    <researchPrerequisite>Machining</researchPrerequisite>
+    <researchPrerequisite>Goleum_WarriorGolems</researchPrerequisite>
     <workAmount>4500</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>

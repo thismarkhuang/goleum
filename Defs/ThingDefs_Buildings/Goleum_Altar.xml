@@ -33,7 +33,7 @@
     <surfaceType>Item</surfaceType>
     <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
     <researchPrerequisites>
-      <li>Smithing</li>
+      <li>Goleum_Golems</li>
     </researchPrerequisites>
     <building>
       <workTableRoomRole>Workshop</workTableRoomRole>
