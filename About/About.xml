@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Goleum</name>
+  <author>Mark Huang</author>
+  <packageId>markhuang.goleum</packageId>
+  <description>A work-in-progress RimWorld mod about craftable golems. This first milestone adds a placeholder Golem Altar to the Production menu; creation and revival recipes are not implemented yet.</description>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+</ModMetaData>
