@@ -41,8 +41,8 @@
     </building>
     <recipes>
       <li>Goleum_CreateWorking</li>
-      <li>Goleum_ReviveWorking</li>
       <li>Goleum_CreateSoldier</li>
+      <li>Goleum_ReviveWorking</li>
       <li>Goleum_ReviveSoldier</li>
     </recipes>
     <inspectorTabs>

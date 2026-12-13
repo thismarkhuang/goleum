@@ -6,6 +6,7 @@ An original RimWorld 1.7 gameplay prototype. It requires only Core; no DLC or ot
 
 - Research: Smithing unlocks Golems (700 research), which unlocks the altar and Working golems. Golems plus Machining unlock Warrior Golems (1,200 research), which unlocks Soldiers.
 - Golem Altar: Production building unlocked by Golems research, using a vanilla art-bench visual as a stand-in.
+- Altar bills use their own Crafting work giver, so colonists with Crafting enabled and Working golems can perform them. The Add Bill menu lists both Shape recipes before both Revive recipes.
 - Shape Working golem: altar bill, 250 Wood, 6,000 work. A colonist or Working golem can do the bill.
 - Revive Working golem: altar bill, an existing Working golem body, 125 Wood, 4,500 work. The original pawn returns, with missing parts left missing.
 - Shape Soldier golem: altar bill unlocked by Warrior Golems, 250 Steel, 6,000 work.

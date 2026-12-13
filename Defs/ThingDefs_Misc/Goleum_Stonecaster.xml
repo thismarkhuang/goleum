@@ -21,6 +21,7 @@
     <label>bound stonecaster</label>
     <description>A soldier golem's integrated stone launcher. Its heavy frame also serves as a blunt melee weapon.</description>
     <destroyOnDrop>true</destroyOnDrop>
+    <tradeability>None</tradeability>
     <alwaysHaulable>false</alwaysHaulable>
     <graphicData>
       <!-- Temporary Core graphic; the dedicated golem art comes later. -->
