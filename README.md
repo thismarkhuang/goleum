@@ -4,9 +4,11 @@ An original RimWorld 1.7 mod in early development. It has no DLC or third-party 
 
 ## Current milestone
 
-The **Golem Altar** appears in the Production build menu after Smithing research. It uses a reference to RimWorld's art-bench graphic as a temporary visual stand-in. The mod bundles no art, DLLs, recipes, pawns, or third-party code. The altar currently has no create or revive action.
+The **Golem Altar** is defined for the Production build menu after Smithing research. It uses a reference to RimWorld's art-bench graphic as a temporary visual stand-in. The mod currently bundles no art, DLLs, recipes, pawns, or third-party code. The altar has no create or revive action yet.
 
 The altar's 3 × 1 footprint and 75 Wood + 50 Steel build cost are prototype values. Final dimensions, cost, and original art still need review.
+
+Static checks passed against the installed RimWorld 1.7 Core definitions. The altar has **not** been loaded or placed in-game yet.
 
 ## Isolated manual check
 
