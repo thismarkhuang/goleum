@@ -12,6 +12,13 @@ public sealed class GolemPawn : Pawn
     {
         base.SpawnSetup(map, respawningAfterLoad);
         ConfigureIfNeeded();
+        EnsureArmament();
+    }
+
+    public override void TickRare()
+    {
+        base.TickRare();
+        EnsureArmament();
     }
 
     public override void ExposeData()
@@ -63,5 +70,15 @@ public sealed class GolemPawn : Pawn
         if (health.hediffSet.GetFirstHediffOfDef(inertMind) == null)
             health.AddHediff(inertMind);
         needs?.AddOrRemoveNeedsAsAppropriate();
+    }
+
+    private void EnsureArmament()
+    {
+        if (Dead || def.defName != "Goleum_Soldier" || equipment == null || equipment.Primary != null)
+            return;
+
+        var weapon = ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("Goleum_Stonecaster")) as ThingWithComps;
+        if (weapon != null)
+            equipment.AddEquipment(weapon);
     }
 }
