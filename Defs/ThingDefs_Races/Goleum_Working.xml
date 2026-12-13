@@ -27,6 +27,7 @@
     <apparelMoney>0~0</apparelMoney>
     <techHediffsChance>0</techHediffsChance>
     <chemicalAddictionChance>0</chemicalAddictionChance>
+    <initialResistanceRange>0~0</initialResistanceRange>
     <minGenerationAge>18</minGenerationAge>
     <maxGenerationAge>18</maxGenerationAge>
   </PawnKindDef>
