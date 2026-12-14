@@ -5,6 +5,13 @@
     <thingClass>Goleum.GolemPawn</thingClass>
     <label>soldier golem</label>
     <description>A steel golem shaped for ranged combat. It does not work or need food, rest, or recreation.</description>
+    <inspectorTabs Inherit="False">
+      <li>ITab_Pawn_Health</li>
+      <li>ITab_Pawn_Character</li>
+      <li>ITab_Pawn_FormingCaravan</li>
+      <li>ITab_Pawn_Gear</li>
+      <li>ITab_Pawn_Log</li>
+    </inspectorTabs>
     <statBases>
       <MarketValue>750</MarketValue>
       <MoveSpeed>4.6</MoveSpeed>

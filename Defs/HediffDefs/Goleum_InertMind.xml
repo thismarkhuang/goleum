@@ -18,6 +18,7 @@
           <li>Outdoors</li>
           <li>Indoors</li>
           <li>RoomSize</li>
+          <li>DrugDesire</li>
         </disablesNeeds>
         <blocksMentalBreaks>true</blocksMentalBreaks>
       </li>

@@ -5,6 +5,13 @@
     <thingClass>Goleum.GolemPawn</thingClass>
     <label>working golem</label>
     <description>A wooden golem shaped for colony work. It needs no food, rest, or recreation.</description>
+    <inspectorTabs Inherit="False">
+      <li>ITab_Pawn_Health</li>
+      <li>ITab_Pawn_Character</li>
+      <li>ITab_Pawn_FormingCaravan</li>
+      <li>ITab_Pawn_Gear</li>
+      <li>ITab_Pawn_Log</li>
+    </inspectorTabs>
     <statBases>
       <MarketValue>450</MarketValue>
       <MoveSpeed>4.6</MoveSpeed>

@@ -14,9 +14,16 @@ An original RimWorld 1.7 gameplay prototype. It requires only Core; no DLC or ot
 - Working golem: normal 4.6 movement speed, 10 in work skills, 5 in Shooting and Melee. It can work at the altar.
 - Soldier golem: normal 4.6 movement speed, Shooting 15, Melee 10, all work priorities disabled. It receives an integrated stonecaster: a 14-damage blunt projectile with 24 range and an 11-power blunt melee strike. The weapon is not craftable or tradeable, is destroyed if dropped, and destroys itself if another pawn tries to equip it. Soldiers replace a lost stonecaster automatically if their equipment slot is empty.
 - Working golems start without a weapon and can still fight with their natural melee attacks.
-- Both classes receive short class names such as Worker 1 or Soldier 1, no traits, an inert-mind condition that removes mood and survival needs and blocks ordinary mental breaks, and distinct Core game placeholder visuals when spawned. The placeholders use vanilla mechanoid silhouettes; no texture assets are bundled.
+- Both classes receive short class names such as Worker 1 or Soldier 1, no traits, an inert-mind condition that removes Core mood and survival needs and blocks ordinary mental breaks, and distinct Core game placeholder visuals when spawned. Their inspector shows Health, Bio/skills, Gear, and Log, without the human Needs or Social tabs. The placeholders use vanilla mechanoid silhouettes; no texture assets are bundled.
 
-This is a code prototype. A live Golem Altar bill completed in the user's game, but the first spawned Working golem triggered a render failure. The current build changes the render tree, name generation, and life stages in response to that log. It compiles and its XML parses; a disposable in-game spawn check did not reach the map, so rendering and combat in this build remain unverified. The disposable QA mod was removed after the attempt. The class setup runs on spawn as well as from altar bills, so debug spawning should apply it. An existing pawn named with a large internal ID is renamed on spawn after loading. Original art and final balance are later work. Close Combat, hospital repair, and a full guard against every possible externally triggered mental state are not implemented yet.
+This is a code prototype. Mark confirmed in game that research and the altar bill work and that the new Working golem appears as Worker 1 with its placeholder visual. The later inspector-tab change has passed XML checks but is not yet verified in game. Soldier combat, revival, and the living-pawn target bill still need separate gameplay checks. The class setup runs on spawn as well as from altar bills, so debug spawning should apply it. An existing pawn named with a large internal ID is renamed on spawn after loading. Close Combat, hospital repair, and a full guard against every possible externally triggered mental state are not implemented yet.
+
+## Original art direction
+
+- Working: a natural timber body with bark, knots, and branch joints; no human face or clothing. Keep the shape readable at RimWorld pawn scale.
+- Soldier: a steel core under rough stone-like armor plates, with a clear integrated blunt launcher. The current recipe remains 250 Steel; stone-like armor is a visual direction, not a recipe change.
+- Close Combat: a later, broader and heavier silhouette with more armor and health. No sprite or class is implemented yet.
+- The altar should share the same carved-natural language. Replace the vanilla mechanoid and art-bench placeholders with original assets later.
 
 ## Build
 
