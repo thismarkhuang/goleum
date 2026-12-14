@@ -10,7 +10,7 @@
           <debugLabel>Wooden body</debugLabel>
           <tagDef>Body</tagDef>
           <nodeClass>PawnRenderNode</nodeClass>
-          <texPath>Things/Pawn/Mechanoid/Pikeman</texPath>
+          <texPath>Goleum/Working/Body</texPath>
           <overrideMeshSize>(1.3,1.3)</overrideMeshSize>
         </li>
       </children>
@@ -27,7 +27,7 @@
           <debugLabel>Steel body</debugLabel>
           <tagDef>Body</tagDef>
           <nodeClass>PawnRenderNode</nodeClass>
-          <texPath>Things/Pawn/Mechanoid/Lancer</texPath>
+          <texPath>Goleum/Soldier/Body</texPath>
           <overrideMeshSize>(1.5,1.5)</overrideMeshSize>
         </li>
       </children>

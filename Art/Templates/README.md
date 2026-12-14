@@ -10,10 +10,10 @@ Open `Goleum_sprite_guide.svg` to see canvas scale and rough placement. Its simp
 
 Draw the south view first, then north and east. A west view can usually be mirrored from east, but draw one separately if the silhouette or launcher needs it. Keep the figure centered and leave transparent padding so it is legible at normal game zoom. A dark outer outline and restrained internal detail fit RimWorld's visual scale. The altar canvas is a first-pass concept: check placement and rotation in-game before finalizing all four building facings.
 
-Suggested eventual paths (not yet connected in the mod):
+Current game texture paths:
 
 - `Textures/Goleum/Working/Body_south.png`, `Body_north.png`, `Body_east.png`
 - `Textures/Goleum/Soldier/Body_south.png`, `Body_north.png`, `Body_east.png`
-- `Textures/Goleum/Altar/Altar_south.png` and other facings after testing
+- `Textures/Goleum/Altar/Altar_south.png`, `Altar_north.png`, `Altar_east.png`, `Altar_west.png`
 
-The current XML still uses vanilla placeholder graphics. This directory is art source only; it cannot change the game by itself.
+The first in-game art pass now lives in `../../Textures/Goleum/`; its editable SVG sources are in `../Source/`. This template directory remains a sizing reference only.

@@ -6,8 +6,7 @@
     <description>A dedicated place to shape and restore golems.</description>
     <thingClass>Building_WorkTable</thingClass>
     <graphicData>
-      <!-- A vanilla graphic reference for the prototype. No texture is bundled. -->
-      <texPath>Things/Building/Production/TableSculpting</texPath>
+      <texPath>Goleum/Altar/Altar</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <shaderType>CutoutComplex</shaderType>
       <drawSize>(3.5,1.5)</drawSize>
