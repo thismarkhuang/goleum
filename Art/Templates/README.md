@@ -1,6 +1,6 @@
 # Goleum art templates
 
-Open `Goleum_sprite_guide.svg` to see the scale and rough silhouettes. The shapes are original layout guides, not finished game sprites. Paint each direction on the transparent PNGs in `Blank/`, then export your finished RGBA PNGs into `Textures/Goleum/` when they are ready for an in-game pass. Do not put the blank canvases in `Textures/`.
+Open `Goleum_sprite_guide.svg` to see canvas scale and rough placement. Its simple vector shapes are sizing guides only, **not a RimWorld style reference or finished game sprites**. See `../Concepts/Goleum_style_direction_v1.png` for a first original art direction draft. That concept is also not game-ready: its figures need separate, consistent facing sprites and an in-game readability pass. Paint each direction on the transparent PNGs in `Blank/`, then export finished RGBA PNGs into `Textures/Goleum/` when they are ready for an in-game pass. Do not put the blank canvases in `Textures/`.
 
 | Asset | Blank canvas | Current game draw size | Art direction |
 | --- | --- | --- | --- |
