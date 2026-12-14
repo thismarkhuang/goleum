@@ -86,21 +86,22 @@ for art in classes {
         let headX = (column * art.headSheet.pixelsWide / 3)..<((column + 1) * art.headSheet.pixelsWide / 3)
         let headY = art.name == "Working" ? 0..<450 : 0..<art.headSheet.pixelsHigh
         let headRegion = bounds(in: art.headSheet, xRange: headX, yRange: headY)
-        let shift: CGFloat = facing == "east" ? 3 : 0
+        let bodyShift: CGFloat = facing == "east" ? 3 : 0
+        let headShift: CGFloat = facing == "east" ? 8 : 0
         let folder = outputRoot.appendingPathComponent(art.name)
         try render(art.bodySheet, from: bodyRegion,
                    to: folder.appendingPathComponent("Body_\(facing).png"),
-                   height: art.bodyHeight, top: art.bodyTop, xShift: shift, mirror: false)
+                   height: art.bodyHeight, top: art.bodyTop, xShift: bodyShift, mirror: false)
         try render(art.headSheet, from: headRegion,
                    to: folder.appendingPathComponent("Head_\(facing).png"),
-                   height: art.headHeight, top: art.headTop, xShift: shift, mirror: false)
+                   height: art.headHeight, top: art.headTop, xShift: headShift, mirror: false)
         if facing == "east" {
             try render(art.bodySheet, from: bodyRegion,
                        to: folder.appendingPathComponent("Body_west.png"),
-                       height: art.bodyHeight, top: art.bodyTop, xShift: shift, mirror: true)
+                       height: art.bodyHeight, top: art.bodyTop, xShift: bodyShift, mirror: true)
             try render(art.headSheet, from: headRegion,
                        to: folder.appendingPathComponent("Head_west.png"),
-                       height: art.headHeight, top: art.headTop, xShift: shift, mirror: true)
+                       height: art.headHeight, top: art.headTop, xShift: headShift, mirror: true)
         }
     }
 }

@@ -48,7 +48,9 @@ func render(_ facing: String, width: Int, height: Int, rotation: CGFloat) throws
     try bitmap.representation(using: .png, properties: [:])!.write(to: destination)
 }
 
-try render("south", width: 448, height: 288, rotation: 0)
-try render("north", width: 448, height: 288, rotation: 180)
-try render("east", width: 288, height: 448, rotation: 90)
-try render("west", width: 288, height: 448, rotation: -90)
+// The default north-facing altar has its interaction cell to the south, so
+// its steps belong at the bottom of the screen and the timber posts at the top.
+try render("north", width: 448, height: 288, rotation: 0)
+try render("south", width: 448, height: 288, rotation: 180)
+try render("east", width: 288, height: 448, rotation: -90)
+try render("west", width: 288, height: 448, rotation: 90)
