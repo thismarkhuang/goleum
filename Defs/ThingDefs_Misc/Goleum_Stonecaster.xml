@@ -18,16 +18,16 @@
   <ThingDef ParentName="BaseWeapon">
     <defName>Goleum_Stonecaster</defName>
     <thingClass>Goleum.BoundStonecaster</thingClass>
-    <label>bound stonecaster</label>
-    <description>A soldier golem's integrated stone launcher. Its heavy frame also serves as a blunt melee weapon.</description>
+    <label>bound stone scepter</label>
+    <description>A short stone scepter bound to a soldier golem. It hurls blunt stone shots and strikes heavily in melee.</description>
     <destroyOnDrop>true</destroyOnDrop>
     <tradeability>None</tradeability>
     <alwaysHaulable>false</alwaysHaulable>
     <graphicData>
-      <!-- Temporary Core graphic; the dedicated golem art comes later. -->
-      <texPath>Things/Item/Equipment/WeaponMelee/Club</texPath>
+      <texPath>Goleum/Weapons/StoneScepter</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
+    <uiIconScale>1.1</uiIconScale>
     <statBases>
       <MarketValue>0</MarketValue>
       <Mass>2.5</Mass>
@@ -50,7 +50,7 @@
     </verbs>
     <tools>
       <li>
-        <label>stonecaster frame</label>
+        <label>stone scepter</label>
         <capacities><li>Blunt</li></capacities>
         <power>11</power>
         <cooldownTime>2</cooldownTime>

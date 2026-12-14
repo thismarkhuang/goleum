@@ -12,7 +12,7 @@ An original RimWorld 1.7 gameplay prototype. It requires only Core; no DLC or ot
 - Shape Soldier golem: altar bill unlocked by Warrior Golems, 250 Steel, 6,000 work. Its bill can also run until a chosen living Soldier count on the map.
 - Revive Soldier golem: altar bill unlocked by Warrior Golems, an existing Soldier body, 125 Steel, 4,500 work.
 - Working golem: normal 4.6 movement speed, 10 in work skills, 5 in Shooting and Melee. It can work at the altar.
-- Soldier golem: normal 4.6 movement speed, Shooting 15, Melee 10, all work priorities disabled. It receives an integrated stonecaster: a 14-damage blunt projectile with 24 range and an 11-power blunt melee strike. The weapon is not craftable or tradeable, is destroyed if dropped, and destroys itself if another pawn tries to equip it. Soldiers replace a lost stonecaster automatically if their equipment slot is empty.
+- Soldier golem: normal 4.6 movement speed, Shooting 15, Melee 10, all work priorities disabled. It equips a separate bound stone scepter: a 14-damage blunt projectile with 24 range and an 11-power blunt melee strike. The weapon is not craftable or tradeable, is destroyed if dropped, and destroys itself if another pawn tries to equip it. Soldiers replace a lost scepter automatically if their equipment slot is empty. The internal weapon ID remains `Goleum_Stonecaster` for save compatibility.
 - Working golems start without a weapon and can still fight with their natural melee attacks.
 - Both classes receive short class names such as Worker 1 or Soldier 1, no traits, an inert-mind condition that removes Core mood and survival needs and blocks ordinary mental breaks, and original directional sprites when spawned. Their body type is set to Hulk, with limb-free custom body art and a separate head render layer. Their inspector shows Health, Bio/skills, Gear, and Log, without the human Needs or Social tabs.
 
@@ -21,7 +21,7 @@ This is a code and art prototype. Mark confirmed in game that research and the a
 ## Original art direction
 
 - Working: a natural timber body with bark, knots, and branch joints; no human face or clothing. Keep the shape readable at RimWorld pawn scale.
-- Soldier: a steel core under rough stone-like armor plates, with a clear integrated blunt launcher. The current recipe remains 250 Steel; stone-like armor is a visual direction, not a recipe change.
+- Soldier: a steel core under rough stone-like armor plates, with no weapon painted on the body. Its separate bound scepter is the visible weapon. The current recipe remains 250 Steel; stone-like armor is a visual direction, not a recipe change.
 - Close Combat: a later, broader and heavier silhouette with more armor and health. No sprite or class is implemented yet.
 - The altar shares the same carved-natural language. The current original sprites are a first in-game art pass and may need scale or detail adjustments after playtesting.
 
