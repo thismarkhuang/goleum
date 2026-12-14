@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="920" viewBox="0 0 1200 920">
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#dce4df" stroke-width="1"/>
+    </pattern>
+    <g id="canvas"><rect width="128" height="128" fill="white"/><rect width="128" height="128" fill="url(#grid)"/><rect x="8" y="8" width="112" height="112" fill="none" stroke="#92aaa0" stroke-dasharray="3 3"/><path d="M64 0V128M0 64H128" stroke="#a6bbb1" stroke-width=".6"/></g>
+    <g id="worker-front" stroke="#29332c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M50 91L42 112L56 110L62 94M76 91L86 110L99 112L83 91" fill="#714b30"/>
+      <path d="M49 42L37 53L33 79L40 83L48 70L48 94L82 95L83 70L94 82L100 79L94 51L82 42" fill="#805637"/>
+      <path d="M53 27L75 27L84 39L78 52L51 52L44 40Z" fill="#9b7042"/>
+      <path d="M49 44L41 31M79 43L89 30M55 57L54 84M75 58L76 83" fill="none"/>
+      <ellipse cx="65" cy="67" rx="10" ry="14" fill="#b69b63"/>
+      <path d="M50 88L81 88M57 36L61 35M72 35L75 36" fill="none" stroke="#4d3828" stroke-width="2"/>
+    </g>
+    <g id="worker-back" stroke="#29332c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M50 91L43 112L57 110L63 94M77 91L85 110L98 112L83 91" fill="#714b30"/>
+      <path d="M48 42L36 54L34 80L41 83L49 69L49 95L81 95L82 69L93 83L100 79L94 52L81 42" fill="#805637"/>
+      <path d="M53 28L75 28L84 40L78 52L51 52L44 40Z" fill="#9b7042"/>
+      <path d="M64 33L63 91M54 57L53 84M75 57L77 84M47 46L40 32M82 46L91 31" fill="none" stroke="#4d3828" stroke-width="2.5"/>
+    </g>
+    <g id="worker-east" stroke="#29332c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M54 90L45 111L61 111L66 94M75 91L81 110L94 110L82 91" fill="#714b30"/>
+      <path d="M53 43L44 53L42 81L49 84L57 72L57 95L81 94L84 68L91 79L99 77L93 50L81 43" fill="#805637"/>
+      <path d="M57 28L76 28L87 38L81 50L55 50L50 40Z" fill="#9b7042"/>
+      <path d="M83 45L92 36M59 60L59 86M76 53L77 87" fill="none" stroke="#4d3828" stroke-width="2.5"/>
+      <circle cx="74" cy="38" r="2.5" fill="#d8b777" stroke="none"/>
+    </g>
+    <g id="soldier-front" stroke="#263034" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M46 87L43 110L60 111L63 89M77 89L80 110L97 109L86 86" fill="#647077"/>
+      <path d="M40 40L29 52L33 83L48 80L51 94L84 94L89 77L99 82L105 50L91 39Z" fill="#728087"/>
+      <path d="M46 27L81 27L88 39L79 51L48 50L39 39Z" fill="#59676c"/>
+      <path d="M39 49L51 43L58 60L47 71L31 70ZM75 59L83 42L98 49L104 68L88 72ZM52 72L75 64L86 83L76 94L48 91Z" fill="#a3a49a"/>
+      <path d="M57 39H72M60 52L69 49" fill="none" stroke="#c9ab6d" stroke-width="3"/>
+      <path d="M98 57L111 52L116 63L105 69" fill="#69767c"/>
+    </g>
+    <g id="soldier-back" stroke="#263034" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M46 87L43 110L60 111L63 89M77 89L80 110L97 109L86 86" fill="#647077"/>
+      <path d="M40 40L29 52L33 83L48 80L51 94L84 94L89 77L99 82L105 50L91 39Z" fill="#728087"/>
+      <path d="M46 27L81 27L88 39L79 51L48 50L39 39Z" fill="#59676c"/>
+      <path d="M39 49L51 43L58 60L47 71L31 70ZM75 59L83 42L98 49L104 68L88 72ZM49 74L79 65L88 87L74 94L50 91Z" fill="#a3a49a"/>
+      <path d="M61 53L63 86M98 57L111 52L116 63L105 69" fill="none" stroke="#39494b" stroke-width="3"/>
+    </g>
+    <g id="soldier-east" stroke="#263034" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M47 88L45 110L62 111L65 90M77 89L79 110L96 109L85 85" fill="#647077"/>
+      <path d="M42 42L31 52L35 82L49 80L53 94L82 94L88 78L101 81L107 51L91 41Z" fill="#728087"/>
+      <path d="M50 27L78 28L89 38L80 50L51 51L43 40Z" fill="#59676c"/>
+      <path d="M42 50L54 43L63 62L48 72L33 68ZM78 58L87 43L101 53L104 71L89 74ZM54 72L78 64L88 84L76 95L51 90Z" fill="#a3a49a"/>
+      <path d="M88 57L111 52L119 55L119 67L98 69" fill="#59676c"/>
+      <path d="M108 55V66" stroke="#d0ae6a"/>
+    </g>
+  </defs>
+  <rect width="1200" height="920" fill="#f4f2eb"/>
+  <text x="40" y="57" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#26322b">Goleum • sprite layout guide</text>
+  <text x="42" y="87" font-family="Arial,sans-serif" font-size="16" fill="#5b6960">Original silhouette sketches. Paint on separate transparent canvases; do not ship this sheet as game art.</text>
+  <text x="40" y="132" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#6a4e35">WORKING GOLEM</text>
+  <text x="41" y="155" font-family="Arial,sans-serif" font-size="14" fill="#67736a">128 × 128 each • 1.3 × 1.3 in game • wood, bark, knots, branch joints</text>
+  <g transform="translate(40 175) scale(1.6)"><use href="#canvas"/><use href="#worker-front"/></g>
+  <g transform="translate(286 175) scale(1.6)"><use href="#canvas"/><use href="#worker-back"/></g>
+  <g transform="translate(532 175) scale(1.6)"><use href="#canvas"/><use href="#worker-east"/></g>
+  <g font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#33443a"><text x="110" y="400">SOUTH</text><text x="354" y="400">NORTH</text><text x="606" y="400">EAST</text></g>
+  <text x="40" y="452" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#566871">SOLDIER GOLEM</text>
+  <text x="41" y="475" font-family="Arial,sans-serif" font-size="14" fill="#67736a">128 × 128 each • 1.5 × 1.5 in game • steel core, rough plates, built-in blunt launcher</text>
+  <g transform="translate(40 495) scale(1.6)"><use href="#canvas"/><use href="#soldier-front"/></g>
+  <g transform="translate(286 495) scale(1.6)"><use href="#canvas"/><use href="#soldier-back"/></g>
+  <g transform="translate(532 495) scale(1.6)"><use href="#canvas"/><use href="#soldier-east"/></g>
+  <g font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#33443a"><text x="110" y="720">SOUTH</text><text x="354" y="720">NORTH</text><text x="606" y="720">EAST</text></g>
+  <rect x="785" y="117" width="375" height="673" rx="16" fill="#e9e5d9" stroke="#d6d1c4"/>
+  <text x="812" y="156" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#48534b">GOLEM ALTAR</text>
+  <text x="812" y="179" font-family="Arial,sans-serif" font-size="14" fill="#647168">3 × 1 footprint • 3.5 × 1.5 draw size</text>
+  <g transform="translate(806 211) scale(.76)">
+    <rect width="448" height="192" fill="white"/>
+    <path d="M0 0H448V192H0Z" fill="none" stroke="#9db2a6" stroke-dasharray="5 5"/>
+    <path d="M224 0V192M0 96H448" stroke="#a6bbb1"/>
+    <path d="M48 45L84 28L371 28L401 47L401 150L368 167L79 167L48 149Z" fill="#655c4d" stroke="#29332c" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M78 56L364 56L379 76L379 134L361 147L84 147L68 131L68 78Z" fill="#9a9178" stroke="#29332c" stroke-width="6"/>
+    <ellipse cx="223" cy="97" rx="72" ry="43" fill="#675f52" stroke="#29332c" stroke-width="6"/>
+    <ellipse cx="223" cy="91" rx="53" ry="26" fill="#ad976a" stroke="#29332c" stroke-width="5"/>
+    <path d="M95 72L110 64L127 74L126 129L105 137L89 124ZM337 68L352 74L359 124L342 136L321 127L324 74Z" fill="#7a5131" stroke="#29332c" stroke-width="5"/>
+  </g>
+  <text x="813" y="395" font-family="Arial,sans-serif" font-size="15" fill="#4e5d53">Carved stone basin + timber uprights.</text>
+  <text x="813" y="419" font-family="Arial,sans-serif" font-size="15" fill="#4e5d53">Keep the middle clear for shaping.</text>
+  <text x="813" y="480" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#354239">Paint checklist</text>
+  <text x="813" y="510" font-family="Arial,sans-serif" font-size="15" fill="#4e5d53">1  Readable at normal game zoom</text>
+  <text x="813" y="539" font-family="Arial,sans-serif" font-size="15" fill="#4e5d53">2  Solid dark outer contour</text>
+  <text x="813" y="568" font-family="Arial,sans-serif" font-size="15" fill="#4e5d53">3  Transparent background</text>
+  <text x="813" y="597" font-family="Arial,sans-serif" font-size="15" fill="#4e5d53">4  Distinct Worker / Soldier shapes</text>
+  <text x="813" y="626" font-family="Arial,sans-serif" font-size="15" fill="#4e5d53">5  Check facings in game</text>
+  <text x="813" y="700" font-family="Arial,sans-serif" font-size="13" fill="#68766c">Altar south concept canvas: 448 × 192 px.</text>
+  <text x="813" y="722" font-family="Arial,sans-serif" font-size="13" fill="#68766c">Interaction cell is south of the center tile.</text>
+  <text x="40" y="849" font-family="Arial,sans-serif" font-size="14" fill="#6d796f">Grid and silhouettes are guides only. Open the SVG in an editor, or paint on the transparent PNGs in Blank/.</text>
+</svg>

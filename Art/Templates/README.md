@@ -1,0 +1,19 @@
+# Goleum art templates
+
+Open `Goleum_sprite_guide.svg` to see the scale and rough silhouettes. The shapes are original layout guides, not finished game sprites. Paint each direction on the transparent PNGs in `Blank/`, then export your finished RGBA PNGs into `Textures/Goleum/` when they are ready for an in-game pass. Do not put the blank canvases in `Textures/`.
+
+| Asset | Blank canvas | Current game draw size | Art direction |
+| --- | --- | --- | --- |
+| Working golem, south/north/east | 128 × 128 px | 1.3 × 1.3 tiles | Timber, bark, knots, branch joints; small tool-like hands |
+| Soldier golem, south/north/east | 128 × 128 px | 1.5 × 1.5 tiles | Steel core, rough stone-like armor, integrated blunt launcher |
+| Golem altar, south concept | 448 × 192 px | 3.5 × 1.5 tiles over a 3 × 1 footprint | Carved stone and wood, shaping basin, room for a worker at the south interaction cell |
+
+Draw the south view first, then north and east. A west view can usually be mirrored from east, but draw one separately if the silhouette or launcher needs it. Keep the figure centered and leave transparent padding so it is legible at normal game zoom. A dark outer outline and restrained internal detail fit RimWorld's visual scale. The altar canvas is a first-pass concept: check placement and rotation in-game before finalizing all four building facings.
+
+Suggested eventual paths (not yet connected in the mod):
+
+- `Textures/Goleum/Working/Body_south.png`, `Body_north.png`, `Body_east.png`
+- `Textures/Goleum/Soldier/Body_south.png`, `Body_north.png`, `Body_east.png`
+- `Textures/Goleum/Altar/Altar_south.png` and other facings after testing
+
+The current XML still uses vanilla placeholder graphics. This directory is art source only; it cannot change the game by itself.
