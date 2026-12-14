@@ -13,6 +13,7 @@ public sealed class GolemPawn : Pawn
     {
         base.SpawnSetup(map, respawningAfterLoad);
         ConfigureIfNeeded();
+        EnsureHulkBodyType();
         FixLegacyName();
         EnsureArmament();
     }
@@ -64,6 +65,12 @@ public sealed class GolemPawn : Pawn
         }
 
         configured = true;
+    }
+
+    private void EnsureHulkBodyType()
+    {
+        if (story != null)
+            story.bodyType = BodyTypeDefOf.Hulk;
     }
 
     public void RestoreMind()

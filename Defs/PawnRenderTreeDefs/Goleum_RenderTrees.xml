@@ -13,6 +13,15 @@
           <texPath>Goleum/Working/Body</texPath>
           <overrideMeshSize>(1.3,1.3)</overrideMeshSize>
         </li>
+        <li>
+          <debugLabel>Carved wooden head</debugLabel>
+          <tagDef>Head</tagDef>
+          <skipFlag>Head</skipFlag>
+          <nodeClass>PawnRenderNode</nodeClass>
+          <texPath>Goleum/Working/Head</texPath>
+          <overrideMeshSize>(1.3,1.3)</overrideMeshSize>
+          <baseLayer>50</baseLayer>
+        </li>
       </children>
     </root>
   </PawnRenderTreeDef>
@@ -29,6 +38,15 @@
           <nodeClass>PawnRenderNode</nodeClass>
           <texPath>Goleum/Soldier/Body</texPath>
           <overrideMeshSize>(1.5,1.5)</overrideMeshSize>
+        </li>
+        <li>
+          <debugLabel>Stone armored head</debugLabel>
+          <tagDef>Head</tagDef>
+          <skipFlag>Head</skipFlag>
+          <nodeClass>PawnRenderNode</nodeClass>
+          <texPath>Goleum/Soldier/Head</texPath>
+          <overrideMeshSize>(1.5,1.5)</overrideMeshSize>
+          <baseLayer>50</baseLayer>
         </li>
       </children>
     </root>

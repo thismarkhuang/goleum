@@ -1,7 +1,9 @@
-# First in-game art pass
+# Current Goleum art sources
 
-The SVGs in this folder are original Goleum art. They use the concept's wood and stone materials in compact pawn silhouettes. The current altar comes directly from the original angled concept illustration. No third-party game or mod images are embedded.
+`Working_hulk_parts.png`, `Soldier_hulk_body_parts.png`, and `Soldier_hulk_heads.png` are original redesign sheets based on the first Goleum concept. They keep the wood and stone style while using broad, limb-free Hulk-shaped torsos and separate, prominent heads. No third-party game or mod sprites are embedded.
 
-`make_game_art.py` regenerates the pawn SVGs and the unused flat altar study. `export_png.swift` rasterizes the pawn SVGs into `../../Textures/Goleum/` at 128 × 128 px. `export_altar.swift` crops the altar directly from `../Concepts/Goleum_style_direction_v1.png` and prepares four game textures without redrawing it. Run these tools from the repository root. The PNGs in `Textures/` are the files loaded by RimWorld.
+Run `export_hulk_parts.swift` from the repository root to crop and align each body and head into separate 128 × 128 directional PNGs in `Textures/Goleum/`. It also makes combined previews in `Art/Previews/`. The head and body images have matching canvas positions, and the game's render tree draws the head above the body.
 
-The altar keeps the building's 3 × 1 footprint but uses a taller 3.5 × 2.25 draw area to preserve the original concept's proportions. This is an initial scale pass. Check all four facings and the altar's placement in game before treating the artwork as final. No gameplay values change with these textures.
+`export_altar.swift` crops the selected altar directly from `../Concepts/Goleum_style_direction_v1.png` and prepares its four game textures without redrawing it. The altar retains a 3 × 1 footprint and a 3.5 × 2.25 draw area to preserve the original art's proportions.
+
+The PNGs in `Textures/` are the game files. Check scale, head alignment, missing-head behavior, and all four facings in RimWorld before treating the art as final.
