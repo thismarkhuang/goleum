@@ -113,16 +113,16 @@ def main():
     }
     for name, drawing in sprites.items():
         (ROOT / f"{name}.svg").write_text(svg(128, 128, drawing), encoding="utf-8")
-    (ROOT / "Altar_south.svg").write_text(svg(448, 192, ALTAR_SOUTH), encoding="utf-8")
-    (ROOT / "Altar_north.svg").write_text(
+    (ROOT / "FlatAltar_south.svg").write_text(svg(448, 192, ALTAR_SOUTH), encoding="utf-8")
+    (ROOT / "FlatAltar_north.svg").write_text(
         svg(448, 192, f'<g transform="rotate(180 224 96)">{ALTAR_SOUTH}</g>'),
         encoding="utf-8",
     )
-    (ROOT / "Altar_east.svg").write_text(
+    (ROOT / "FlatAltar_east.svg").write_text(
         svg(192, 448, f'<g transform="translate(192 0) rotate(90)">{ALTAR_SOUTH}</g>'),
         encoding="utf-8",
     )
-    (ROOT / "Altar_west.svg").write_text(
+    (ROOT / "FlatAltar_west.svg").write_text(
         svg(192, 448, f'<g transform="translate(0 448) rotate(-90)">{ALTAR_SOUTH}</g>'),
         encoding="utf-8",
     )

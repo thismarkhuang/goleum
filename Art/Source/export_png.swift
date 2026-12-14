@@ -26,6 +26,3 @@ for kind in ["Working", "Soldier"] {
         try render("\(kind)_Body_\(facing)", "\(kind)/Body_\(facing)")
     }
 }
-for facing in ["south", "north", "east", "west"] {
-    try render("Altar_\(facing)", "Altar/Altar_\(facing)")
-}
