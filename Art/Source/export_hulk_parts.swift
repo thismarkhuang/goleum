@@ -74,9 +74,9 @@ let soldierBodySheet = try load("Soldier_hulk_body_parts.png")
 let soldierHeadSheet = try load("Soldier_hulk_heads.png")
 let classes = [
     ClassArt(name: "Working", bodySheet: workerSheet, headSheet: workerSheet,
-             bodyHeight: 73, bodyTop: 40, headHeight: 54, headTop: 10),
+             bodyHeight: 73, bodyTop: 40, headHeight: 42, headTop: 17),
     ClassArt(name: "Soldier", bodySheet: soldierBodySheet, headSheet: soldierHeadSheet,
-             bodyHeight: 78, bodyTop: 34, headHeight: 58, headTop: 10),
+             bodyHeight: 78, bodyTop: 34, headHeight: 45, headTop: 15),
 ]
 
 for art in classes {

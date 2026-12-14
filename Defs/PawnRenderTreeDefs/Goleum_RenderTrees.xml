@@ -37,7 +37,7 @@
           <tagDef>Body</tagDef>
           <nodeClass>PawnRenderNode</nodeClass>
           <texPath>Goleum/Soldier/Body</texPath>
-          <overrideMeshSize>(1.5,1.5)</overrideMeshSize>
+          <overrideMeshSize>(1.4,1.4)</overrideMeshSize>
         </li>
         <li>
           <debugLabel>Stone armored head</debugLabel>
@@ -45,7 +45,7 @@
           <skipFlag>Head</skipFlag>
           <nodeClass>PawnRenderNode</nodeClass>
           <texPath>Goleum/Soldier/Head</texPath>
-          <overrideMeshSize>(1.5,1.5)</overrideMeshSize>
+          <overrideMeshSize>(1.4,1.4)</overrideMeshSize>
           <baseLayer>50</baseLayer>
         </li>
       </children>

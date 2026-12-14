@@ -7,3 +7,5 @@ Run `export_hulk_parts.swift` from the repository root to crop and align each bo
 `export_altar.swift` crops the selected altar directly from `../Concepts/Goleum_style_direction_v1.png` and prepares its four game textures without redrawing it. The altar retains a 3 × 1 footprint and a 3.5 × 2.25 draw area to preserve the original art's proportions.
 
 The PNGs in `Textures/` are the game files. Check scale, head alignment, missing-head behavior, and all four facings in RimWorld before treating the art as final.
+
+Current south-view scale check on the 128 px canvas: Working head/body widths are 50/76 px, with a 94 px tall combined figure. Soldier head/body widths are 48/79 px, with a 95 px tall combined figure. With render meshes of 1.3 and 1.4 tiles, these combined figures are about 0.95 and 1.04 tiles tall. The Soldier's torso tapers from roughly 73 px across at the upper chest to 43 px near the base. These are file measurements; the in-game render remains the final check.
