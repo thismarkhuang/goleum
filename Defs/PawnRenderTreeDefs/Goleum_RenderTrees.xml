@@ -11,7 +11,7 @@
           <tagDef>Body</tagDef>
           <nodeClass>PawnRenderNode</nodeClass>
           <texPath>Goleum/Working/Body</texPath>
-          <overrideMeshSize>(1.5,1.5)</overrideMeshSize>
+          <overrideMeshSize>(1.575,1.575)</overrideMeshSize>
         </li>
         <li>
           <debugLabel>Carved wooden head</debugLabel>
@@ -19,7 +19,7 @@
           <skipFlag>Head</skipFlag>
           <nodeClass>PawnRenderNode</nodeClass>
           <texPath>Goleum/Working/Head</texPath>
-          <overrideMeshSize>(1.5,1.5)</overrideMeshSize>
+          <overrideMeshSize>(1.575,1.575)</overrideMeshSize>
           <baseLayer>50</baseLayer>
         </li>
       </children>

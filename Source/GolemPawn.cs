@@ -9,19 +9,47 @@ public sealed class GolemPawn : Pawn
 {
     private bool configured;
 
+    protected override void TickInterval(int delta)
+    {
+        // RimWorld only honors PerfectMemory in skill decay when Anomaly is active.
+        // In Core-only games, preserve skill progress across the vanilla pawn tick.
+        if (ModsConfig.AnomalyActive || skills?.skills == null)
+        {
+            base.TickInterval(delta);
+            return;
+        }
+
+        var records = skills.skills;
+        Span<int> levels = stackalloc int[records.Count];
+        Span<float> experience = stackalloc float[records.Count];
+        for (var i = 0; i < records.Count; i++)
+        {
+            levels[i] = records[i].levelInt;
+            experience[i] = records[i].xpSinceLastLevel;
+        }
+
+        base.TickInterval(delta);
+
+        for (var i = 0; i < records.Count; i++)
+        {
+            var record = records[i];
+            if (record.levelInt < levels[i] ||
+                (record.levelInt == levels[i] && record.xpSinceLastLevel < experience[i]))
+            {
+                record.levelInt = levels[i];
+                record.xpSinceLastLevel = experience[i];
+            }
+        }
+    }
+
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         base.SpawnSetup(map, respawningAfterLoad);
         ConfigureIfNeeded();
         EnsureHulkBodyType();
         FixLegacyName();
-        EnsureArmament();
-    }
-
-    public override void TickRare()
-    {
-        base.TickRare();
-        EnsureArmament();
+        EnsurePerfectMemory();
+        RemoveLegacyScepter();
     }
 
     public override void ExposeData()
@@ -43,6 +71,7 @@ public sealed class GolemPawn : Pawn
             story.Adulthood = DefDatabase<BackstoryDef>.GetNamed("Goleum_Awakened");
             foreach (var trait in story.traits.allTraits.ToList())
                 story.traits.RemoveTrait(trait, true);
+            EnsurePerfectMemory();
         }
 
         RestoreMind();
@@ -64,6 +93,9 @@ public sealed class GolemPawn : Pawn
                 workSettings.SetPriority(workType, soldier ? 0 : 3);
         }
 
+        // Pawn generation can assign gear independently of this pawn's bills.
+        // Clear generated equipment once; player-equipped weapons survive later spawns.
+        equipment?.DestroyAllEquipment(DestroyMode.Vanish);
         configured = true;
     }
 
@@ -81,14 +113,19 @@ public sealed class GolemPawn : Pawn
         needs?.AddOrRemoveNeedsAsAppropriate();
     }
 
-    private void EnsureArmament()
+    private void EnsurePerfectMemory()
     {
-        if (Dead || def.defName != "Goleum_Soldier" || equipment == null || equipment.Primary != null)
-            return;
+        if (story?.traits == null) return;
+        var memory = DefDatabase<TraitDef>.GetNamed("PerfectMemory");
+        if (!story.traits.HasTrait(memory))
+            story.traits.GainTrait(new Trait(memory));
+    }
 
-        var weapon = ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamed("Goleum_Stonecaster")) as ThingWithComps;
-        if (weapon != null)
-            equipment.AddEquipment(weapon);
+    private void RemoveLegacyScepter()
+    {
+        var weapon = equipment?.Primary;
+        if (weapon?.def.defName == "Goleum_Stonecaster")
+            equipment!.DestroyEquipment(weapon);
     }
 
     private void FixLegacyName()

@@ -16,6 +16,8 @@
       <MarketValue>750</MarketValue>
       <MoveSpeed>4.6</MoveSpeed>
       <Flammability>0.2</Flammability>
+      <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
       <MeatAmount>0</MeatAmount>
       <LeatherAmount>0</LeatherAmount>
     </statBases>
@@ -35,6 +37,7 @@
     <race>Goleum_Soldier</race>
     <defaultFactionDef>PlayerColony</defaultFactionDef>
     <apparelMoney>0~0</apparelMoney>
+    <weaponMoney>0~0</weaponMoney>
     <techHediffsChance>0</techHediffsChance>
     <chemicalAddictionChance>0</chemicalAddictionChance>
     <initialResistanceRange>0~0</initialResistanceRange>

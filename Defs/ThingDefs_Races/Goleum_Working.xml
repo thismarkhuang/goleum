@@ -35,6 +35,7 @@
     <race>Goleum_Working</race>
     <defaultFactionDef>PlayerColony</defaultFactionDef>
     <apparelMoney>0~0</apparelMoney>
+    <weaponMoney>0~0</weaponMoney>
     <techHediffsChance>0</techHediffsChance>
     <chemicalAddictionChance>0</chemicalAddictionChance>
     <initialResistanceRange>0~0</initialResistanceRange>

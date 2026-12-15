@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Anomaly supplies this trait when active. Core-only games need the same
+       defName for RimWorld's built-in no-decay behavior. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TraitDef[defName="PerfectMemory"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs</xpath>
+      <value>
+        <TraitDef>
+          <defName>PerfectMemory</defName>
+          <commonality>0</commonality>
+          <degreeDatas>
+            <li>
+              <label>perfect memory</label>
+              <description>This golem retains its learned skills permanently.</description>
+            </li>
+          </degreeDatas>
+        </TraitDef>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>
